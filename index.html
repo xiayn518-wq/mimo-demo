@@ -1,0 +1,2170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>mimo 芈末 · 全国 40+ 门店官方私域总店（交互原型）</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --bg-stage: #EAE7E1;
+    --bg-app: #FAFAF9;
+    --surface: #FFFFFF;
+    --surface-sub: #F4F3F0;
+    --ink: #1C1917;
+    --ink-2: #57534E;
+    --ink-3: #8C8680;
+    --accent: #8E6740;
+    --accent-soft: #F6F0E8;
+    --hairline: #E7E5E4;
+    --danger: #B91C1C;
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --font-serif: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--bg-stage);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* 桌面演示台布局：左侧极简提案导览 + 右侧高精真机 */
+  .workspace {
+    width: 100%;
+    max-width: 1120px;
+    padding: 28px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 56px;
+  }
+
+  .presenter-panel {
+    flex: 1;
+    max-width: 480px;
+  }
+  .p-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .p-logo {
+    width: 44px;
+    height: 44px;
+    background: #fff;
+    border: 1px solid #DCD8D0;
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .p-logo img { width: 100%; height: 100%; object-fit: contain; }
+  .p-brand-name { font-size: 15px; font-weight: 600; letter-spacing: 0.04em; }
+  .p-brand-sub { font-size: 12px; color: var(--ink-2); }
+
+  .p-heading {
+    font-family: var(--font-serif);
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1.28;
+    letter-spacing: 0.02em;
+    margin-bottom: 14px;
+    color: var(--ink);
+  }
+  .p-lead {
+    font-size: 14px;
+    color: var(--ink-2);
+    line-height: 1.7;
+    margin-bottom: 28px;
+  }
+
+  .step-nav {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid #D6D2CA;
+  }
+  .step-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 4px;
+    border: none;
+    border-bottom: 1px solid #D6D2CA;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    color: var(--ink-2);
+    transition: color 0.18s ease, padding-left 0.18s ease;
+  }
+  .step-btn:hover { color: var(--ink); padding-left: 6px; }
+  .step-btn.active { color: var(--ink); font-weight: 600; }
+  .step-btn-title { font-size: 14px; display: block; }
+  .step-btn-sub { font-size: 12px; color: var(--ink-3); font-weight: 400; margin-top: 2px; display: block; }
+  .step-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: transparent;
+    border: 1px solid #A8A29E;
+    flex-shrink: 0;
+  }
+  .step-btn.active .step-dot {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .p-note {
+    margin-top: 22px;
+    font-size: 12px;
+    color: var(--ink-3);
+    line-height: 1.65;
+  }
+
+  /* =========================================================
+     iPhone 15 Pro 精确比例外壳（390 x 844 逻辑屏缩放适配）
+     ========================================================= */
+  .device-wrap {
+    flex-shrink: 0;
+  }
+  .ios-bezel {
+    width: 393px;
+    height: 820px;
+    border-radius: 50px;
+    background: #161514;
+    padding: 11px;
+    box-shadow: 0 28px 70px rgba(24, 21, 18, 0.22), 0 0 0 1px rgba(255,255,255,0.08) inset;
+    position: relative;
+  }
+  .ios-screen {
+    width: 100%;
+    height: 100%;
+    border-radius: 40px;
+    background: var(--bg-app);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 精确灵动岛 + 状态栏 */
+  .ios-statusbar {
+    height: 50px;
+    padding: 14px 24px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 40;
+    flex-shrink: 0;
+    font-size: 13px;
+    font-weight: 600;
+    background: var(--surface);
+    color: var(--ink);
+  }
+  .ios-statusbar.wechat-bg { background: #EDEDED; }
+  .ios-island {
+    position: absolute;
+    top: 11px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 118px;
+    height: 32px;
+    border-radius: 20px;
+    background: #0C0C0C;
+  }
+  .ios-icons {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  /* 微信小程序顶部导航 */
+  .mp-navbar {
+    height: 44px;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--surface);
+    border-bottom: 1px solid var(--hairline);
+    flex-shrink: 0;
+    z-index: 30;
+  }
+  .mp-nav-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 72px;
+  }
+  .mp-back {
+    width: 28px;
+    height: 28px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink);
+  }
+  .mp-brand-wordmark {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .mp-brand-wordmark span:first-child {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+  }
+  .mp-brand-wordmark .sep {
+    width: 12px;
+    height: 1px;
+    background: var(--ink);
+  }
+  .mp-brand-wordmark span:last-child {
+    font-family: var(--font-serif);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+  }
+  .mp-title {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .mp-capsule {
+    height: 30px;
+    padding: 0 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(28, 25, 23, 0.12);
+    background: rgba(255,255,255,0.85);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .mp-capsule-div {
+    width: 1px;
+    height: 14px;
+    background: rgba(28, 25, 23, 0.16);
+  }
+
+  /* 页面滚动主容器 */
+  .app-body {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    position: relative;
+    scrollbar-width: none;
+    background: var(--bg-app);
+  }
+  .app-body::-webkit-scrollbar { display: none; }
+
+  /* 底部 TabBar + Home Indicator */
+  .mp-tabbar {
+    height: 54px;
+    background: var(--surface);
+    border-top: 1px solid var(--hairline);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    flex-shrink: 0;
+    z-index: 30;
+  }
+  .tab-item {
+    border: none;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    font-size: 10px;
+    color: var(--ink-3);
+    cursor: pointer;
+    position: relative;
+  }
+  .tab-item.active { color: var(--ink); font-weight: 600; }
+  .tab-badge {
+    position: absolute;
+    top: 6px;
+    right: calc(50% - 17px);
+    min-width: 15px;
+    height: 15px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 9.5px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ios-home-bar {
+    height: 22px;
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .ios-home-bar.wechat-bg { background: #F7F7F7; }
+  .ios-home-pill {
+    width: 126px;
+    height: 4.5px;
+    border-radius: 999px;
+    background: #1C1917;
+    opacity: 0.85;
+  }
+
+  /* =========================================================
+     页面 0：微信私聊发卡入口（真实可点击进店）
+     ========================================================= */
+  .wx-header {
+    height: 44px;
+    background: #EDEDED;
+    border-bottom: 1px solid #DFDFDF;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 15px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .wx-body {
+    flex: 1;
+    background: #EDEDED;
+    padding: 14px 12px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .wx-time { text-align: center; font-size: 11px; color: #9A9A9A; }
+  .wx-msg { display: flex; align-items: flex-start; gap: 9px; }
+  .wx-msg.right { flex-direction: row-reverse; }
+  .wx-ava {
+    width: 38px; height: 38px; border-radius: 5px; background: #fff;
+    border: 1px solid #E2E2E2; overflow: hidden; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 12px;
+  }
+  .wx-ava img { width: 100%; height: 100%; object-fit: contain; }
+  .wx-text {
+    max-width: 242px; background: #fff; padding: 9px 12px;
+    border-radius: 5px; font-size: 13.5px; line-height: 1.5; color: #191919;
+  }
+  .wx-card {
+    width: 244px;
+    background: #fff;
+    border-radius: 6px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+  .wx-card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.1); }
+  .wx-card-top {
+    padding: 10px 12px 6px;
+    display: flex; align-items: center; gap: 6px;
+    font-size: 11.5px; color: #666;
+  }
+  .wx-card-top img { width: 16px; height: 16px; border-radius: 50%; object-fit: contain; border: 1px solid #eee; }
+  .wx-card-title { padding: 0 12px 8px; font-size: 14px; font-weight: 500; line-height: 1.4; color: #181818; }
+  .wx-card-img { margin: 0 12px 10px; aspect-ratio: 5 / 4; overflow: hidden; position: relative; }
+  .wx-card-img img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+  .wx-card-foot {
+    border-top: 1px solid #F0F0F0; padding: 8px 12px;
+    font-size: 11px; color: #888;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .wx-tap-hint {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .wx-input-bar {
+    height: 48px; background: #F7F7F7; border-top: 1px solid #E5E5E5;
+    padding: 8px 12px; display: flex; align-items: center; gap: 10px; flex-shrink: 0;
+  }
+  .wx-fake-input { flex: 1; height: 32px; background: #fff; border-radius: 4px; }
+
+  /* =========================================================
+     页面 1：去 AI 味现代买手店首页
+     ========================================================= */
+  .member-bar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--hairline);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+  }
+  .member-bar-left { color: var(--ink-2); display: flex; align-items: center; gap: 8px; }
+  .member-bar-left strong { color: var(--ink); font-weight: 600; }
+  .member-claim-btn {
+    border: 1px solid var(--accent);
+    background: transparent;
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .member-claim-btn.claimed {
+    border-color: var(--hairline);
+    color: var(--ink-3);
+  }
+
+  /* 干净无浮盒 Hero 大片 */
+  .home-hero {
+    position: relative;
+    height: 430px;
+    overflow: hidden;
+    cursor: pointer;
+    background: #E8E5DF;
+  }
+  .home-hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 16%;
+    display: block;
+    transition: transform 0.6s ease;
+  }
+  .home-hero:hover img { transform: scale(1.02); }
+  .home-hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(28,25,23,0) 56%, rgba(28,25,23,0.62) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 22px 18px;
+    color: #FAFAF9;
+  }
+  .hero-kicker {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    opacity: 0.86;
+    margin-bottom: 6px;
+  }
+  .hero-headline {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+  .hero-subline {
+    font-size: 12px;
+    opacity: 0.9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .hero-link {
+    border-bottom: 1px solid rgba(250,250,249,0.8);
+    padding-bottom: 1px;
+    font-size: 12px;
+  }
+
+  /* 极简分类导航 */
+  .cat-bar {
+    background: var(--surface);
+    padding: 14px 16px 0;
+    display: flex;
+    gap: 22px;
+    border-bottom: 1px solid var(--hairline);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .cat-bar::-webkit-scrollbar { display: none; }
+  .cat-btn {
+    border: none;
+    background: transparent;
+    padding-bottom: 11px;
+    font-size: 13px;
+    color: var(--ink-3);
+    cursor: pointer;
+    white-space: nowrap;
+    position: relative;
+  }
+  .cat-btn.active {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .cat-btn.active::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 1.5px;
+    background: var(--ink);
+  }
+
+  /* 无框纯画布商品双列流 */
+  .product-section {
+    background: var(--surface);
+    padding: 16px 14px 28px;
+  }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding: 0 2px;
+  }
+  .section-head h2 {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+  .section-head span {
+    font-size: 11px;
+    color: var(--ink-3);
+  }
+  .product-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 12px;
+  }
+  .prod-item { cursor: pointer; }
+  .prod-img-wrap {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: var(--surface-sub);
+    margin-bottom: 9px;
+  }
+  .prod-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    transition: transform 0.35s ease;
+  }
+  .prod-item:hover .prod-img-wrap img { transform: scale(1.03); }
+  .fav-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255,255,255,0.82);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--ink);
+  }
+  .fav-btn.faved { color: #B91C1C; }
+  .prod-name {
+    font-size: 13px;
+    color: var(--ink);
+    line-height: 1.4;
+    margin-bottom: 4px;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .prod-price-line {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .prod-price { font-size: 14px; font-weight: 600; color: var(--ink); }
+  .prod-vip { font-size: 11.5px; color: var(--accent); font-weight: 500; }
+
+  /* 底部品牌静谧尾标 */
+  .brand-footer {
+    padding: 26px 18px 34px;
+    text-align: center;
+    background: var(--bg-app);
+    border-top: 1px solid var(--hairline);
+  }
+  .brand-footer p {
+    font-size: 11.5px;
+    color: var(--ink-3);
+    line-height: 1.7;
+  }
+
+  /* =========================================================
+     页面 2：防退货商品详情页
+     ========================================================= */
+  .pdp-hero {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    background: var(--surface-sub);
+    overflow: hidden;
+  }
+  .pdp-hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+  .pdp-img-counter {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    background: rgba(28,25,23,0.72);
+    color: #fff;
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: var(--radius-sm);
+  }
+  .pdp-thumb-row {
+    background: var(--surface);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .pdp-thumbs { display: flex; gap: 8px; }
+  .pdp-thumb {
+    width: 48px;
+    height: 60px;
+    border-radius: 3px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    opacity: 0.72;
+  }
+  .pdp-thumb.active { border-color: var(--ink); opacity: 1; }
+  .pdp-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .pdp-thumb span {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    background: rgba(28,25,23,0.68); color: #fff;
+    font-size: 9px; text-align: center; padding: 1px 0;
+  }
+  .poster-trigger {
+    border: 1px solid var(--hairline);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 11.5px;
+    padding: 6px 11px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .pdp-info {
+    background: var(--surface);
+    padding: 16px;
+    margin-bottom: 8px;
+  }
+  .pdp-price-block {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .pdp-price-main { font-size: 22px; font-weight: 600; color: var(--ink); }
+  .pdp-price-vip { font-size: 12.5px; color: var(--accent); font-weight: 600; margin-left: 8px; }
+  .pdp-store-tag { font-size: 11px; color: var(--ink-3); }
+  .pdp-title { font-size: 16px; font-weight: 600; line-height: 1.4; margin-bottom: 6px; }
+  .pdp-subtitle { font-size: 12.5px; color: var(--ink-2); line-height: 1.55; }
+
+  .pdp-block {
+    background: var(--surface);
+    padding: 16px;
+    margin-bottom: 8px;
+  }
+  .pdp-block-title {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .pdp-block-title span { font-size: 11.5px; font-weight: 400; color: var(--ink-3); }
+  .fit-box {
+    background: var(--bg-app);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    font-size: 12.5px;
+    color: var(--ink-2);
+    line-height: 1.65;
+  }
+  .size-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 11.5px;
+    font-variant-numeric: tabular-nums;
+  }
+  .size-table th, .size-table td {
+    border-bottom: 1px solid var(--hairline);
+    padding: 7px 4px;
+    text-align: center;
+  }
+  .size-table th { color: var(--ink-3); font-weight: 500; }
+
+  /* 商详底部双 CTA */
+  .pdp-action-bar {
+    height: 60px;
+    background: var(--surface);
+    border-top: 1px solid var(--hairline);
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .icon-action {
+    border: none;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    font-size: 10px;
+    color: var(--ink);
+    cursor: pointer;
+    min-width: 44px;
+    position: relative;
+  }
+  .btn-outline {
+    flex: 1;
+    height: 40px;
+    border: 1px solid var(--ink);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+  .btn-solid {
+    flex: 1.15;
+    height: 40px;
+    border: none;
+    background: var(--ink);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+
+  /* =========================================================
+     页面 3：购物袋与结算闭环
+     ========================================================= */
+  .bag-list { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+  .bag-card {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    display: flex;
+    gap: 12px;
+  }
+  .bag-thumb {
+    width: 74px; height: 96px; border-radius: 3px; overflow: hidden; flex-shrink: 0;
+    background: var(--surface-sub);
+  }
+  .bag-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .bag-info { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  .bag-name { font-size: 13px; font-weight: 500; line-height: 1.35; }
+  .bag-sku { font-size: 11.5px; color: var(--ink-3); margin-top: 3px; }
+  .bag-bottom { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+  .qty-ctrl {
+    display: flex; align-items: center; border: 1px solid var(--hairline); border-radius: 3px;
+  }
+  .qty-ctrl button {
+    width: 24px; height: 24px; border: none; background: transparent; cursor: pointer; font-size: 14px; color: var(--ink);
+  }
+  .qty-ctrl span {
+    min-width: 24px; text-align: center; font-size: 12px; font-variant-numeric: tabular-nums;
+  }
+
+  .checkout-card {
+    background: var(--surface);
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+    padding: 14px 16px;
+    margin-bottom: 10px;
+  }
+  .ck-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 0;
+    font-size: 13px;
+    border-bottom: 1px solid #F2F1EE;
+  }
+  .ck-row:last-child { border-bottom: none; }
+  .toggle-switch {
+    width: 40px; height: 22px; border-radius: 999px; background: #D6D3D1;
+    position: relative; cursor: pointer; border: none; transition: background 0.2s;
+  }
+  .toggle-switch.on { background: var(--ink); }
+  .toggle-switch::after {
+    content: ""; position: absolute; top: 2px; left: 2px;
+    width: 18px; height: 18px; border-radius: 50%; background: #fff;
+    transition: transform 0.2s;
+  }
+  .toggle-switch.on::after { transform: translateX(18px); }
+
+  /* =========================================================
+     页面 4：MIMO CLUB 会员与复购中心（签名质感页）
+     ========================================================= */
+  .vip-card-wrap { padding: 14px 16px 10px; background: var(--surface); }
+  .vip-obsidian {
+    background: #1C1917;
+    color: #F5F2EC;
+    border-radius: var(--radius-md);
+    padding: 18px 18px 16px;
+    border: 1px solid rgba(198, 156, 109, 0.35);
+    position: relative;
+    overflow: hidden;
+  }
+  .vip-obsidian::after {
+    content: "MIMO";
+    position: absolute;
+    right: -10px;
+    bottom: -18px;
+    font-family: var(--font-serif);
+    font-size: 72px;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.04);
+    pointer-events: none;
+  }
+  .vip-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px; }
+  .vip-tier { font-family: var(--font-serif); font-size: 19px; letter-spacing: 0.06em; color: #E8D5BD; }
+  .vip-sub { font-size: 11px; color: #A8A29E; margin-top: 3px; }
+  .vip-discount {
+    font-size: 11px; border: 1px solid rgba(232,213,189,0.45); color: #E8D5BD;
+    padding: 3px 8px; border-radius: 3px;
+  }
+  .vip-progress-track {
+    height: 3px; background: rgba(255,255,255,0.14); border-radius: 99px; overflow: hidden; margin-bottom: 7px;
+  }
+  .vip-progress-fill { height: 100%; background: #C69C6D; transition: width 0.4s ease; }
+  .vip-progress-label { display: flex; justify-content: space-between; font-size: 11px; color: #A8A29E; }
+
+  .asset-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: var(--surface);
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+    margin-bottom: 10px;
+  }
+  .asset-cell {
+    padding: 14px 8px;
+    text-align: center;
+    border-right: 1px solid var(--hairline);
+  }
+  .asset-cell:last-child { border-right: none; }
+  .asset-val { font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; margin-bottom: 2px; }
+  .asset-lbl { font-size: 11px; color: var(--ink-3); }
+
+  .pack-box {
+    background: var(--surface);
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+    padding: 14px 16px;
+    margin-bottom: 10px;
+  }
+  .pack-item {
+    border: 1px solid #E5D9CA;
+    background: #FCF9F5;
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .coupon-row {
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-sm);
+    padding: 11px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 8px;
+  }
+  .order-card {
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-sm);
+    padding: 11px 12px;
+    margin-top: 8px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .order-card img { width: 46px; height: 60px; object-fit: cover; border-radius: 3px; }
+
+  /* =========================================================
+     弹层 / 底部抽屉（SKU / 问导购 / 朋友圈海报 / 支付成功）
+     ========================================================= */
+  .modal-mask {
+    position: absolute;
+    inset: 0;
+    background: rgba(28, 25, 23, 0.48);
+    z-index: 60;
+    display: none;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .modal-mask.open { display: flex; }
+  .modal-mask.center { justify-content: center; align-items: center; padding: 20px; }
+
+  .sheet {
+    background: var(--surface);
+    border-radius: 14px 14px 0 0;
+    padding: 18px 16px 26px;
+    max-height: 82%;
+    overflow-y: auto;
+    animation: slideUp 0.22s ease;
+  }
+  @keyframes slideUp {
+    from { transform: translateY(36px); opacity: 0.4; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .sheet-close {
+    width: 28px; height: 28px; border: none; background: var(--surface-sub);
+    border-radius: 50%; cursor: pointer; font-size: 16px; color: var(--ink);
+  }
+  .sku-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .sku-chip {
+    border: 1px solid var(--hairline);
+    background: var(--surface);
+    color: var(--ink);
+    padding: 7px 14px;
+    font-size: 12.5px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+  .sku-chip.active {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: #fff;
+  }
+
+  /* 朋友圈杂志海报弹层 */
+  .poster-card {
+    width: 296px;
+    background: #FFFFFF;
+    padding: 14px;
+    border-radius: 6px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  }
+  .poster-photo {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .poster-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .poster-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  /* 轻提示 Toast */
+  .toast {
+    position: absolute;
+    top: 108px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(28, 25, 23, 0.9);
+    color: #fff;
+    font-size: 12px;
+    padding: 8px 16px;
+    border-radius: 4px;
+    z-index: 90;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; }
+
+  /* 手机端自适应：隐藏左侧导览，全屏原生小程序（兼容微信/iOS 100dvh防遮挡） */
+  @media (max-width: 860px) {
+    html, body { height: 100%; overflow: hidden; overscroll-behavior: contain; }
+    body { background: var(--bg-app); align-items: stretch; }
+    .workspace { padding: 0; max-width: 100%; height: 100vh; height: 100dvh; }
+    .presenter-panel { display: none; }
+    .device-wrap { width: 100%; height: 100%; }
+    .ios-bezel {
+      width: 100%;
+      height: 100%;
+      border-radius: 0;
+      padding: 0;
+      box-shadow: none;
+      background: transparent;
+    }
+    .ios-screen { border-radius: 0; height: 100%; }
+    .ios-statusbar, .ios-home-bar { display: none; }
+    .app-body { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  }
+</style>
+</head>
+<body>
+
+<div class="workspace">
+  <!-- 左侧提案导览（电脑端演示用，手机端自动隐藏） -->
+  <aside class="presenter-panel">
+    <div class="p-brand">
+      <div class="p-logo"><img src="img/mimo_logo.png" alt="mimo" /></div>
+      <div>
+        <div class="p-brand-name">mimo 芈末 · 官方私域总店原型</div>
+        <div class="p-brand-sub">方向 B 深化版（去 AI 味现代买手空间）</div>
+      </div>
+    </div>
+    <h1 class="p-heading">保留微信发卡温度，<br/>跑通 40+ 门店自助成交与复购</h1>
+    <p class="p-lead">右侧为全状态联动的可交互原型，全部使用真实商品图生成的都市街拍大片与门店实拍细节。你可以直接点击右侧手机操作，或点下方节点快速跳转演示：</p>
+
+    <div class="step-nav" id="step-nav">
+      <button class="step-btn active" data-jump="wechat">
+        <div>
+          <span class="step-btn-title">1. 微信聊天直发 5:4 卡片</span>
+          <span class="step-btn-sub">还原同行私域触达，点击卡片一键进店</span>
+        </div>
+        <span class="step-dot"></span>
+      </button>
+      <button class="step-btn" data-jump="home">
+        <div>
+          <span class="step-btn-title">2. 极简买手空间首页</span>
+          <span class="step-btn-sub">无框街拍画报、分类筛选、一键领 ¥50 老客券</span>
+        </div>
+        <span class="step-dot"></span>
+      </button>
+      <button class="step-btn" data-jump="pdp">
+        <div>
+          <span class="step-btn-title">3. 防退货商详与一键问导购</span>
+          <span class="step-btn-sub">街拍+实拍切换、试穿报告、朋友圈海报、SKU 选码</span>
+        </div>
+        <span class="step-dot"></span>
+      </button>
+      <button class="step-btn" data-jump="bag">
+        <div>
+          <span class="step-btn-title">4. 购物袋与优惠券/购物金结算</span>
+          <span class="step-btn-sub">金卡 9 折 + 领券立减 + 购物金抵扣真实扣款</span>
+        </div>
+        <span class="step-dot"></span>
+      </button>
+      <button class="step-btn" data-jump="member">
+        <div>
+          <span class="step-btn-title">5. MIMO CLUB 会员与合规券包</span>
+          <span class="step-btn-sub">黑曜石金卡、¥99 冬季券包、实时积分与新订单</span>
+        </div>
+        <span class="step-dot"></span>
+      </button>
+    </div>
+
+    <div class="p-note">
+      提示：手机端浏览器直接打开本页面会自动隐藏左侧导览，呈现 100% 原生全屏微信小程序观感，可直接发给甲方试玩。
+    </div>
+  </aside>
+
+  <!-- 右侧 iPhone 15 Pro 可交互真机 -->
+  <div class="device-wrap">
+    <div class="ios-bezel">
+      <div class="ios-screen" id="app-root">
+        <div class="toast" id="toast"></div>
+        <!-- 由 JS 状态机实时渲染 -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const PRODUCTS = [
+    {
+      id: 'p1',
+      name: '黑色狐狸毛袖收腰立领羽绒服',
+      subtitle: '90% 白鸭绒充绒 · 哑光抗风面料 · 配罗纹腰带与可拆卸真毛袖口',
+      category: 'coat',
+      price: 1069,
+      vipPrice: 962,
+      cover: 'img/look_01_black_down.jpg',
+      gallery: [
+        { src: 'img/look_01_black_down.jpg', tag: '都市街拍' },
+        { src: 'img/detail_01_hang.jpg', tag: '门店实拍' },
+        { src: 'img/detail_01_mirror.jpg', tag: '上身实测' }
+      ],
+      colors: ['经典曜石黑'],
+      sizes: [
+        { label: 'S', stock: 12 },
+        { label: 'M', stock: 9 },
+        { label: 'L', stock: 3 }
+      ],
+      fitReport: '模特 165cm / 48kg 实穿 M 码（腰带收腰显利落比例，内搭羊绒针织无束缚感；袖口真狐狸毛可拆卸便于打理）。'
+    },
+    {
+      id: 'p2',
+      name: '复古水洗牛仔外套配橄榄工装裤',
+      subtitle: 'MIMO 人气神裤系列 · 垂坠全棉斜纹面料 · 显腿直松弛版型',
+      category: 'pants',
+      price: 339,
+      vipPrice: 305,
+      cover: 'img/look_02_cargo_denim.jpg',
+      gallery: [
+        { src: 'img/look_02_cargo_denim.jpg', tag: '都市街拍' }
+      ],
+      colors: ['橄榄卡其套装', '单买工装神裤'],
+      sizes: [
+        { label: 'S', stock: 18 },
+        { label: 'M', stock: 15 },
+        { label: 'L', stock: 7 }
+      ],
+      fitReport: '模特 165cm / 48kg 实穿 S 码（高腰阔腿修饰胯宽，附赠同色系编织腰带，日常通勤不费力）。'
+    },
+    {
+      id: 'p3',
+      name: '燕麦米白粗花呢短外套（配焦糖围巾）',
+      subtitle: '高支羊毛混纺粗花呢 · 暖冬柔光肌理 · 附赠焦糖坑条针织围巾',
+      category: 'coat',
+      price: 1079,
+      vipPrice: 971,
+      cover: 'img/look_03_cream_tweed.jpg',
+      gallery: [
+        { src: 'img/look_03_cream_tweed.jpg', tag: '暖冬街拍' }
+      ],
+      colors: ['燕麦米白'],
+      sizes: [
+        { label: 'S', stock: 8 },
+        { label: 'M', stock: 6 },
+        { label: 'L', stock: 2 }
+      ],
+      fitReport: '模特 166cm / 49kg 实穿 M 码（微落肩剪裁不挑肩型，搭配高腰阔腿西裤立显修长）。'
+    },
+    {
+      id: 'p4',
+      name: '奶白连帽轻羽绒（配酒红针织披肩）',
+      subtitle: '轻盈保暖横绗缝工艺 · 附赠酒红羊毛混纺针织披肩，一衣两穿',
+      category: 'coat',
+      price: 1049,
+      vipPrice: 944,
+      cover: 'img/look_04_white_down_burgundy.jpg',
+      gallery: [
+        { src: 'img/look_04_white_down_burgundy.jpg', tag: '都市街拍' }
+      ],
+      colors: ['奶白配酒红'],
+      sizes: [
+        { label: 'S', stock: 10 },
+        { label: 'M', stock: 11 },
+        { label: 'L', stock: 4 }
+      ],
+      fitReport: '模特 165cm / 48kg 实穿 S 码（轻便不压身，连帽防风，酒红披肩点亮冬日通勤氛围）。'
+    },
+    {
+      id: 'p5',
+      name: '深棕横纹肌理短款环保毛外套',
+      subtitle: '细腻仿貂绒环保皮草 · 横纹层次光泽 · 利落短款显高比例',
+      category: 'coat',
+      price: 279,
+      vipPrice: 251,
+      cover: 'img/look_05_faux_fur_jacket.jpg',
+      gallery: [
+        { src: 'img/look_05_faux_fur_jacket.jpg', tag: '都市街拍' }
+      ],
+      colors: ['深巧克力棕'],
+      sizes: [
+        { label: 'S', stock: 22 },
+        { label: 'M', stock: 19 },
+        { label: 'L', stock: 8 }
+      ],
+      fitReport: '模特 165cm / 48kg 实穿 M 码（微宽松短款不显臃肿，性价比超高）。'
+    },
+    {
+      id: 'p6',
+      name: '奶白微透蕾丝翻领修身针织半裙套装',
+      subtitle: '亲肤精纺羊毛混纺 · 领口精致蕾丝拼接 · 冬季内搭气质之选',
+      category: 'knit',
+      price: 159,
+      vipPrice: 143,
+      cover: 'img/look_06_lace_knit.jpg',
+      gallery: [
+        { src: 'img/look_06_lace_knit.jpg', tag: '门店实拍' }
+      ],
+      colors: ['奶白色'],
+      sizes: [
+        { label: '均码', stock: 26 }
+      ],
+      fitReport: '弹力亲肤修身版型，42kg–58kg 均可舒适贴合，单穿或作为羽绒大衣内搭皆宜。'
+    }
+  ];
+
+  // 全局状态机（所有页面与资产真实联动）
+  const state = {
+    view: 'wechat', // wechat | home | pdp | bag | checkout | member
+    category: 'all',
+    activeProductId: 'p1',
+    pdpGalleryIdx: 0,
+    favorites: new Set(['p1']),
+    bag: [
+      { productId: 'p3', color: '燕麦米白', size: 'M', qty: 1 }
+    ],
+    // 会员与复购资产
+    member: {
+      tier: '金卡会员',
+      growth: 3820,
+      nextTier: 5000,
+      balance: 1200, // 线下 40+ 门店互通购物金
+      points: 680,
+      welcomeClaimed: false,
+      winterPackBought: false
+    },
+    coupons: [
+      { id: 'c1', title: '满 ¥1,000 减 ¥100 冬季专享券', amount: 100, minSpend: 1000, used: false }
+    ],
+    selectedCouponId: 'c1',
+    useBalance: true,
+    orders: [
+      {
+        id: 'MM2026112801',
+        status: '已完成 · 武汉天地店同步积分',
+        itemName: '复古水洗牛仔外套配橄榄工装裤',
+        sku: '橄榄卡其套装 / S',
+        img: 'img/look_02_cargo_denim.jpg',
+        paid: 305,
+        time: '2026-11-28'
+      }
+    ],
+    // 弹层状态
+    modal: null, // null | sku | cs | poster | paySuccess
+    skuAction: 'bag', // bag | buy
+    skuColor: '',
+    skuSize: '',
+    skuQty: 1,
+    csMessages: [],
+    lastOrder: null
+  };
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
+  }
+
+  function getProduct(id) {
+    return PRODUCTS.find(p => p.id === id) || PRODUCTS[0];
+  }
+
+  function getBagCount() {
+    return state.bag.reduce((sum, item) => sum + item.qty, 0);
+  }
+
+  function getBagSubtotal() {
+    return state.bag.reduce((sum, item) => sum + getProduct(item.productId).vipPrice * item.qty, 0);
+  }
+
+  function getAvailableCoupons(subtotal) {
+    return state.coupons.filter(c => !c.used && subtotal >= c.minSpend);
+  }
+
+  function syncStepNav() {
+    const map = { wechat: 'wechat', home: 'home', pdp: 'pdp', bag: 'bag', checkout: 'bag', member: 'member' };
+    const key = map[state.view] || 'home';
+    document.querySelectorAll('.step-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.jump === key);
+    });
+  }
+
+  // SVG 极简线性图标库（严禁 emoji）
+  const ICON = {
+    back: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg>',
+    home: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5z"/></svg>',
+    grid: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>',
+    bag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
+    user: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.8 4.8-5.5 8-5.5s6.5 1.7 8 5.5"/></svg>',
+    chat: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+    heart: (filled) => `<svg width="14" height="14" viewBox="0 0 24 24" fill="${filled ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>`,
+    share: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>',
+    mp: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#576B95" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/></svg>',
+    capsule: '<div class="mp-capsule"><span style="font-size:12px;letter-spacing:1px;">···</span><span class="mp-capsule-div"></span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></div>'
+  };
+
+  function renderStatusBar(isWechat) {
+    return `
+      <div class="ios-statusbar ${isWechat ? 'wechat-bg' : ''}">
+        <span>14:21</span>
+        <div class="ios-island"></div>
+        <div class="ios-icons">
+          <svg width="15" height="11" viewBox="0 0 16 12" fill="currentColor"><rect x="1" y="7" width="2.5" height="4" rx="0.5"/><rect x="5" y="5" width="2.5" height="6" rx="0.5"/><rect x="9" y="2.5" width="2.5" height="8.5" rx="0.5"/><rect x="13" y="0.5" width="2.5" height="10.5" rx="0.5"/></svg>
+          <span style="font-size:11px;">5G</span>
+          <svg width="22" height="11" viewBox="0 0 25 12" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="1" y="1" width="20" height="10" rx="2.5"/><rect x="3" y="3" width="14" height="6" rx="1" fill="currentColor"/><path d="M23 4v4" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderTabBar(activeKey) {
+    const bagCount = getBagCount();
+    return `
+      <nav class="mp-tabbar">
+        <button class="tab-item ${activeKey === 'home' ? 'active' : ''}" onclick="navTo('home')">
+          ${ICON.home}<span>首页</span>
+        </button>
+        <button class="tab-item ${activeKey === 'wechat' ? 'active' : ''}" onclick="navTo('wechat')">
+          ${ICON.chat}<span>微信发卡</span>
+        </button>
+        <button class="tab-item ${activeKey === 'bag' ? 'active' : ''}" onclick="navTo('bag')">
+          ${ICON.bag}<span>购物袋</span>
+          ${bagCount > 0 ? `<span class="tab-badge">${bagCount}</span>` : ''}
+        </button>
+        <button class="tab-item ${activeKey === 'member' ? 'active' : ''}" onclick="navTo('member')">
+          ${ICON.user}<span>会员</span>
+        </button>
+      </nav>
+    `;
+  }
+
+  function renderWechatView() {
+    return `
+      ${renderStatusBar(true)}
+      <div class="wx-header">
+        <span>‹ 武汉天地店导购 · 小满</span>
+        <span style="letter-spacing:2px;">···</span>
+      </div>
+      <div class="wx-body">
+        <div class="wx-time">今天 14:20</div>
+        <div class="wx-msg">
+          <div class="wx-ava"><img src="img/mimo_logo.png" alt="mimo" /></div>
+          <div class="wx-text">姐，你上次试穿喜欢的黑色毛袖收腰羽绒服今天刚补齐尺码。咱们全国 40+ 门店线上总店升级了，直接点下面卡片就能看实拍、选码下单，会员 9 折和购物金都能直接用。</div>
+        </div>
+        <div class="wx-msg">
+          <div class="wx-ava"><img src="img/mimo_logo.png" alt="mimo" /></div>
+          <div class="wx-card" onclick="openProduct('p1')">
+            <div class="wx-card-top">
+              <img src="img/mimo_logo.png" alt="" />
+              <span>mimo 芈末官方总店</span>
+            </div>
+            <div class="wx-card-title">黑色狐狸毛袖收腰羽绒服 · 简约 X 舒适冬日新季</div>
+            <div class="wx-card-img">
+              <img src="img/wechat_card_01.jpg" alt="微信分享卡片" />
+            </div>
+            <div class="wx-card-foot">
+              <span style="display:flex;align-items:center;gap:4px;">${ICON.mp} 小程序</span>
+              <span class="wx-tap-hint">点击直达商详 ›</span>
+            </div>
+          </div>
+        </div>
+        <div class="wx-msg">
+          <div class="wx-ava"><img src="img/mimo_logo.png" alt="mimo" /></div>
+          <div class="wx-card" onclick="navTo('home')">
+            <div class="wx-card-top">
+              <img src="img/mimo_logo.png" alt="" />
+              <span>mimo 芈末官方总店</span>
+            </div>
+            <div class="wx-card-title">冬季全系列上新画报 · 老客领 ¥50 无门槛升级券</div>
+            <div class="wx-card-foot">
+              <span style="display:flex;align-items:center;gap:4px;">${ICON.mp} 小程序首页</span>
+              <span class="wx-tap-hint">点此逛总店 ›</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="wx-input-bar">
+        <div class="wx-fake-input"></div>
+      </div>
+      <div class="ios-home-bar wechat-bg"><div class="ios-home-pill"></div></div>
+    `;
+  }
+
+  function renderHomeView() {
+    const filtered = state.category === 'all'
+      ? PRODUCTS
+      : PRODUCTS.filter(p => p.category === state.category);
+
+    return `
+      ${renderStatusBar(false)}
+      <div class="mp-navbar">
+        <div class="mp-nav-left">
+          <div class="mp-brand-wordmark">
+            <span>mimo</span><span class="sep"></span><span>芈末</span>
+          </div>
+        </div>
+        <div></div>
+        ${ICON.capsule}
+      </div>
+
+      <div class="app-body">
+        <!-- 去 AI 味发丝线极简会员权益条 -->
+        <div class="member-bar">
+          <div class="member-bar-left" onclick="navTo('member')" style="cursor:pointer;">
+            <strong>${state.member.tier} 9 折</strong>
+            <span style="color:#D6D3D1;">|</span>
+            <span>购物金 ¥${state.member.balance.toLocaleString()}</span>
+          </div>
+          <button class="member-claim-btn ${state.member.welcomeClaimed ? 'claimed' : ''}" onclick="claimWelcomeCoupon()">
+            ${state.member.welcomeClaimed ? '已领 ¥50 礼券' : '领 ¥50 老客券'}
+          </button>
+        </div>
+
+        <!-- 无毛玻璃浮盒的纯净呼吸感 Hero 大片 -->
+        <div class="home-hero" onclick="openProduct('p1')">
+          <img src="img/look_01_black_down.jpg" alt="冬季主推大片" />
+          <div class="home-hero-scrim">
+            <div class="hero-kicker">SIMPLICITY X COMFORT · WINTER 2026</div>
+            <div class="hero-headline">回归本真，自由松弛</div>
+            <div class="hero-subline">
+              <span>黑色狐狸毛袖收腰羽绒服 · ¥1,069</span>
+              <span class="hero-link">立即选购</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 极简分类 -->
+        <div class="cat-bar">
+          ${[
+            { k: 'all', label: '全部新季' },
+            { k: 'coat', label: '羽绒与外套' },
+            { k: 'pants', label: '人气神裤' },
+            { k: 'knit', label: '针织内搭' }
+          ].map(c => `<button class="cat-btn ${state.category === c.k ? 'active' : ''}" onclick="setCategory('${c.k}')">${c.label}</button>`).join('')}
+        </div>
+
+        <!-- 无框纯画布商品流 -->
+        <div class="product-section">
+          <div class="section-head">
+            <h2>当季精选</h2>
+            <span>全国 40+ 买手门店同款现货</span>
+          </div>
+          <div class="product-grid">
+            ${filtered.map(p => {
+              const faved = state.favorites.has(p.id);
+              return `
+                <article class="prod-item" onclick="openProduct('${p.id}')">
+                  <div class="prod-img-wrap">
+                    <img src="${p.cover}" alt="${p.name}" />
+                    <button class="fav-btn ${faved ? 'faved' : ''}" onclick="toggleFav(event, '${p.id}')" aria-label="收藏">
+                      ${ICON.heart(faved)}
+                    </button>
+                  </div>
+                  <div class="prod-name">${p.name}</div>
+                  <div class="prod-price-line">
+                    <span class="prod-price">¥${p.price.toLocaleString()}</span>
+                    <span class="prod-vip">VIP ¥${p.vipPrice.toLocaleString()}</span>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <div class="brand-footer">
+          <p style="color:var(--ink);font-weight:500;letter-spacing:0.08em;margin-bottom:4px;">MIMO 芈末 · SIMPLICITY X COMFORT</p>
+          <p>在这个喧嚣的时代，我们追求简约，回归本真。<br/>全国 40+ 线下买手门店会员与积分互通</p>
+        </div>
+      </div>
+
+      ${renderTabBar('home')}
+      <div class="ios-home-bar"><div class="ios-home-pill"></div></div>
+    `;
+  }
+
+  function renderPdpView() {
+    const p = getProduct(state.activeProductId);
+    const activeImg = p.gallery[state.pdpGalleryIdx] || p.gallery[0];
+    const bagCount = getBagCount();
+    return `
+      ${renderStatusBar(false)}
+      <div class="mp-navbar">
+        <div class="mp-nav-left">
+          <button class="mp-back" onclick="navTo('home')" aria-label="返回">${ICON.back}</button>
+        </div>
+        <div class="mp-title">商品详情</div>
+        ${ICON.capsule}
+      </div>
+
+      <div class="app-body">
+        <div class="pdp-hero">
+          <img src="${activeImg.src}" alt="${p.name}" />
+          <div class="pdp-img-counter">${state.pdpGalleryIdx + 1} / ${p.gallery.length} · ${activeImg.tag}</div>
+        </div>
+
+        <div class="pdp-thumb-row">
+          <div class="pdp-thumbs">
+            ${p.gallery.map((g, i) => `
+              <div class="pdp-thumb ${i === state.pdpGalleryIdx ? 'active' : ''}" onclick="setPdpImg(${i})">
+                <img src="${g.src}" alt="${g.tag}" />
+                <span>${g.tag}</span>
+              </div>
+            `).join('')}
+          </div>
+          <button class="poster-trigger" onclick="openModal('poster')">
+            ${ICON.share} 朋友圈海报
+          </button>
+        </div>
+
+        <div class="pdp-info">
+          <div class="pdp-price-block">
+            <div>
+              <span class="pdp-price-main">¥${p.price.toLocaleString()}</span>
+              <span class="pdp-price-vip">${state.member.tier} ¥${p.vipPrice.toLocaleString()}</span>
+            </div>
+            <span class="pdp-store-tag">顺丰包邮 · 40+ 门店同款</span>
+          </div>
+          <h1 class="pdp-title">${p.name}</h1>
+          <p class="pdp-subtitle">${p.subtitle}</p>
+        </div>
+
+        <div class="pdp-block">
+          <div class="pdp-block-title">
+            防退货试穿报告
+            <span>真实版型参考</span>
+          </div>
+          <div class="fit-box">${p.fitReport}</div>
+          <table class="size-table">
+            <thead>
+              <tr><th>尺码</th><th>建议体重</th><th>衣长</th><th>胸围</th><th>现货状态</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>S</td><td>43–52 kg</td><td>66 cm</td><td>102 cm</td><td style="color:var(--accent);">现货速发</td></tr>
+              <tr><td>M</td><td>52–60 kg</td><td>68 cm</td><td>106 cm</td><td style="color:var(--accent);">现货速发</td></tr>
+              <tr><td>L</td><td>60–68 kg</td><td>70 cm</td><td>110 cm</td><td>余量紧张</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pdp-block" style="margin-bottom:18px;">
+          <div class="pdp-block-title">服务保障</div>
+          <div style="font-size:12px;color:var(--ink-2);line-height:1.7;">
+            支持 7 天无理由退换 · 顺丰包邮 · 订单自动同步全国 40+ 门店会员成长值与积分。
+          </div>
+        </div>
+      </div>
+
+      <div class="pdp-action-bar">
+        <button class="icon-action" onclick="openCsModal()">
+          ${ICON.chat}
+          <span>问导购</span>
+        </button>
+        <button class="icon-action" onclick="navTo('bag')">
+          ${ICON.bag}
+          <span>购物袋</span>
+          ${bagCount > 0 ? `<span class="tab-badge" style="top:0;right:2px;">${bagCount}</span>` : ''}
+        </button>
+        <button class="btn-outline" onclick="openSkuModal('bag')">加入购物袋</button>
+        <button class="btn-solid" onclick="openSkuModal('buy')">立即购买</button>
+      </div>
+      <div class="ios-home-bar"><div class="ios-home-pill"></div></div>
+    `;
+  }
+
+  function renderBagView() {
+    const subtotal = getBagSubtotal();
+    return `
+      ${renderStatusBar(false)}
+      <div class="mp-navbar">
+        <div class="mp-nav-left"></div>
+        <div class="mp-title">购物袋 (${getBagCount()})</div>
+        ${ICON.capsule}
+      </div>
+
+      <div class="app-body">
+        ${state.bag.length === 0 ? `
+          <div style="padding:84px 24px;text-align:center;">
+            <p style="font-size:14px;color:var(--ink-2);margin-bottom:16px;">购物袋还是空的</p>
+            <button class="btn-solid" style="padding:0 28px;" onclick="navTo('home')">去逛冬季新季</button>
+          </div>
+        ` : `
+          <div class="member-bar">
+            <div class="member-bar-left">
+              <strong>已享${state.member.tier} 9 折</strong>
+              <span>结算可叠加优惠券与购物金</span>
+            </div>
+          </div>
+          <div class="bag-list">
+            ${state.bag.map((item, idx) => {
+              const p = getProduct(item.productId);
+              return `
+                <div class="bag-card">
+                  <div class="bag-thumb" onclick="openProduct('${p.id}')" style="cursor:pointer;">
+                    <img src="${p.cover}" alt="${p.name}" />
+                  </div>
+                  <div class="bag-info">
+                    <div>
+                      <div class="bag-name">${p.name}</div>
+                      <div class="bag-sku">${item.color} / ${item.size}</div>
+                    </div>
+                    <div class="bag-bottom">
+                      <div>
+                        <span style="font-size:14px;font-weight:600;">¥${p.vipPrice.toLocaleString()}</span>
+                        <span style="font-size:11px;color:var(--ink-3);text-decoration:line-through;margin-left:4px;">¥${p.price}</span>
+                      </div>
+                      <div class="qty-ctrl">
+                        <button onclick="updateQty(${idx}, -1)">−</button>
+                        <span>${item.qty}</span>
+                        <button onclick="updateQty(${idx}, 1)">+</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `}
+      </div>
+
+      ${state.bag.length > 0 ? `
+        <div class="pdp-action-bar" style="justify-content:space-between;">
+          <div>
+            <div style="font-size:11px;color:var(--ink-3);">会员价小计（不含券）</div>
+            <div style="font-size:18px;font-weight:600;font-variant-numeric:tabular-nums;">¥${subtotal.toLocaleString()}</div>
+          </div>
+          <button class="btn-solid" style="flex:0 0 148px;" onclick="navTo('checkout')">去结算 (${getBagCount()})</button>
+        </div>
+      ` : ''}
+      ${renderTabBar('bag')}
+      <div class="ios-home-bar"><div class="ios-home-pill"></div></div>
+    `;
+  }
+
+  function renderCheckoutView() {
+    const subtotal = getBagSubtotal();
+    const availCoupons = getAvailableCoupons(subtotal);
+    const activeCoupon = availCoupons.find(c => c.id === state.selectedCouponId) || availCoupons[0] || null;
+    const couponCut = activeCoupon ? activeCoupon.amount : 0;
+    const afterCoupon = Math.max(0, subtotal - couponCut);
+    const balanceCut = state.useBalance ? Math.min(state.member.balance, afterCoupon) : 0;
+    const finalPay = Math.max(0, afterCoupon - balanceCut);
+    const earnPoints = Math.round(afterCoupon);
+
+    return `
+      ${renderStatusBar(false)}
+      <div class="mp-navbar">
+        <div class="mp-nav-left">
+          <button class="mp-back" onclick="navTo('bag')">${ICON.back}</button>
+        </div>
+        <div class="mp-title">确认订单</div>
+        ${ICON.capsule}
+      </div>
+
+      <div class="app-body">
+        <div class="checkout-card">
+          <div style="font-size:13.5px;font-weight:600;margin-bottom:4px;">林女士 · 138****6621</div>
+          <div style="font-size:12px;color:var(--ink-2);">湖北省武汉市江岸区卢沟桥路 28 号武汉天地御江苑（微信地址已授权）</div>
+        </div>
+
+        <div class="checkout-card">
+          ${state.bag.map(item => {
+            const p = getProduct(item.productId);
+            return `
+              <div style="display:flex;gap:10px;padding:6px 0;">
+                <img src="${p.cover}" style="width:54px;height:70px;object-fit:cover;border-radius:3px;" />
+                <div style="flex:1;">
+                  <div style="font-size:13px;font-weight:500;">${p.name}</div>
+                  <div style="font-size:11.5px;color:var(--ink-3);margin:3px 0;">${item.color} / ${item.size} × ${item.qty}</div>
+                  <div style="font-size:13px;font-weight:600;">¥${(p.vipPrice * item.qty).toLocaleString()}</div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <div class="checkout-card">
+          <div class="ck-row">
+            <span>会员价商品总额</span>
+            <span style="font-variant-numeric:tabular-nums;">¥${subtotal.toLocaleString()}</span>
+          </div>
+          <div class="ck-row">
+            <span>优惠券</span>
+            ${availCoupons.length > 0 ? `
+              <select onchange="selectCoupon(this.value)" style="border:1px solid var(--hairline);padding:4px 8px;font-size:12px;border-radius:4px;color:var(--accent);background:#fff;">
+                ${availCoupons.map(c => `<option value="${c.id}" ${activeCoupon && activeCoupon.id === c.id ? 'selected' : ''}>${c.title} (-¥${c.amount})</option>`).join('')}
+                <option value="none" ${state.selectedCouponId === 'none' ? 'selected' : ''}>暂不使用</option>
+              </select>
+            ` : `<span style="color:var(--ink-3);font-size:12px;">暂无可用</span>`}
+          </div>
+          <div class="ck-row">
+            <div>
+              <div>使用品牌购物金抵扣</div>
+              <div style="font-size:11px;color:var(--ink-3);">可用余额 ¥${state.member.balance.toLocaleString()}（本单抵扣 ¥${balanceCut.toLocaleString()}）</div>
+            </div>
+            <button class="toggle-switch ${state.useBalance ? 'on' : ''}" onclick="toggleUseBalance()"></button>
+          </div>
+          <div class="ck-row">
+            <span>顺丰运费</span>
+            <span style="color:var(--accent);">会员免运费</span>
+          </div>
+          <div class="ck-row">
+            <span>本单预计新增积分</span>
+            <span style="color:var(--accent);">+${earnPoints} 积分</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pdp-action-bar" style="justify-content:space-between;">
+        <div>
+          <div style="font-size:11px;color:var(--ink-3);">实付金额</div>
+          <div style="font-size:20px;font-weight:600;font-variant-numeric:tabular-nums;">¥${finalPay.toLocaleString()}</div>
+        </div>
+        <button class="btn-solid" style="flex:0 0 156px;" onclick="submitOrder(${finalPay}, ${balanceCut}, ${earnPoints}, '${activeCoupon && state.selectedCouponId !== 'none' ? activeCoupon.id : ''}')">
+          微信支付 ¥${finalPay.toLocaleString()}
+        </button>
+      </div>
+      <div class="ios-home-bar"><div class="ios-home-pill"></div></div>
+    `;
+  }
+
+  function renderMemberView() {
+    const pct = Math.min(100, Math.round((state.member.growth / state.member.nextTier) * 100));
+    const unusedCoupons = state.coupons.filter(c => !c.used);
+
+    return `
+      ${renderStatusBar(false)}
+      <div class="mp-navbar">
+        <div class="mp-nav-left"></div>
+        <div class="mp-title">MIMO CLUB</div>
+        ${ICON.capsule}
+      </div>
+
+      <div class="app-body">
+        <!-- 签名细节：哑光黑曜石金卡 -->
+        <div class="vip-card-wrap">
+          <div class="vip-obsidian">
+            <div class="vip-top">
+              <div>
+                <div class="vip-tier">${state.member.tier}</div>
+                <div class="vip-sub">全国 40+ 线下买手门店权益与积分互通</div>
+              </div>
+              <span class="vip-discount">全店 9 折</span>
+            </div>
+            <div class="vip-progress-track">
+              <div class="vip-progress-fill" style="width:${pct}%"></div>
+            </div>
+            <div class="vip-progress-label">
+              <span>当前成长值 ${state.member.growth}</span>
+              <span>距黑金卡 (85折) 还差 ${Math.max(0, state.member.nextTier - state.member.growth)}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 核心资产三栏 -->
+        <div class="asset-strip">
+          <div class="asset-cell">
+            <div class="asset-val">¥${state.member.balance.toLocaleString()}</div>
+            <div class="asset-lbl">门店互通购物金</div>
+          </div>
+          <div class="asset-cell">
+            <div class="asset-val">${unusedCoupons.length}</div>
+            <div class="asset-lbl">可用优惠券</div>
+          </div>
+          <div class="asset-cell">
+            <div class="asset-val">${state.member.points.toLocaleString()}</div>
+            <div class="asset-lbl">会员积分</div>
+          </div>
+        </div>
+
+        <!-- 合规券包锁客专区（规避微信预付卡审核） -->
+        <div class="pack-box">
+          <div class="pdp-block-title">
+            冬季超值券包
+            <span>合规锁客 · 即买即用</span>
+          </div>
+          <div class="pack-item">
+            <div>
+              <div style="font-size:13.5px;font-weight:600;color:var(--ink);">¥99 购 ¥300 冬季组合券包</div>
+              <div style="font-size:11.5px;color:var(--ink-2);margin-top:2px;">含 3 张 ¥100 无门槛礼券，可与金卡 9 折叠加</div>
+            </div>
+            <button class="btn-solid" style="flex:0 0 76px;height:32px;font-size:12px;" onclick="buyWinterPack()">
+              ${state.member.winterPackBought ? '已购' : '¥99 抢'}
+            </button>
+          </div>
+        </div>
+
+        <!-- 优惠券列表 -->
+        <div class="pack-box">
+          <div class="pdp-block-title">
+            我的优惠券
+            <span>${unusedCoupons.length} 张可用</span>
+          </div>
+          ${unusedCoupons.length === 0 ? `<div style="font-size:12px;color:var(--ink-3);">暂无可用优惠券</div>` : unusedCoupons.map(c => `
+            <div class="coupon-row">
+              <div>
+                <div style="font-size:13px;font-weight:500;">${c.title}</div>
+                <div style="font-size:11px;color:var(--ink-3);">满 ¥${c.minSpend} 可用 · 有效期至 2027-01-31</div>
+              </div>
+              <div style="font-size:16px;font-weight:600;color:var(--accent);">¥${c.amount}</div>
+            </div>
+          `).join('')}
+        </div>
+
+        <!-- 实时订单记录 -->
+        <div class="pack-box" style="margin-bottom:24px;">
+          <div class="pdp-block-title">
+            我的订单
+            <span>实时同步</span>
+          </div>
+          ${state.orders.map(o => `
+            <div class="order-card">
+              <img src="${o.img}" alt="" />
+              <div style="flex:1;">
+                <div style="font-size:12.5px;font-weight:500;margin-bottom:3px;">${o.itemName}</div>
+                <div style="font-size:11px;color:var(--ink-3);">${o.sku} · ${o.time}</div>
+                <div style="display:flex;justify-content:space-between;margin-top:5px;font-size:11.5px;">
+                  <span style="color:var(--accent);">${o.status}</span>
+                  <span style="font-weight:600;">实付 ¥${o.paid.toLocaleString()}</span>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      ${renderTabBar('member')}
+      <div class="ios-home-bar"><div class="ios-home-pill"></div></div>
+    `;
+  }
+
+  function renderModals() {
+    if (!state.modal) return '';
+    const p = getProduct(state.activeProductId);
+
+    if (state.modal === 'sku') {
+      const selectedSizeObj = p.sizes.find(s => s.label === state.skuSize) || p.sizes[0];
+      return `
+        <div class="modal-mask open" onclick="closeModal(event)">
+          <div class="sheet" onclick="event.stopPropagation()">
+            <div class="sheet-head">
+              <div style="display:flex;gap:12px;align-items:center;">
+                <img src="${p.cover}" style="width:62px;height:78px;object-fit:cover;border-radius:4px;" />
+                <div>
+                  <div style="font-size:18px;font-weight:600;">¥${p.vipPrice.toLocaleString()} <span style="font-size:11.5px;color:var(--accent);font-weight:500;">${state.member.tier}价</span></div>
+                  <div style="font-size:12px;color:var(--ink-3);margin-top:3px;">库存 ${selectedSizeObj.stock} 件 · 已选 ${state.skuColor} / ${state.skuSize}</div>
+                </div>
+              </div>
+              <button class="sheet-close" onclick="state.modal=null;render();">×</button>
+            </div>
+
+            <div style="margin-bottom:14px;">
+              <div style="font-size:12.5px;font-weight:600;">颜色分类</div>
+              <div class="sku-chips">
+                ${p.colors.map(c => `<button class="sku-chip ${state.skuColor === c ? 'active' : ''}" onclick="state.skuColor='${c}';render();">${c}</button>`).join('')}
+              </div>
+            </div>
+
+            <div style="margin-bottom:18px;">
+              <div style="font-size:12.5px;font-weight:600;">尺码选择</div>
+              <div class="sku-chips">
+                ${p.sizes.map(s => `<button class="sku-chip ${state.skuSize === s.label ? 'active' : ''}" onclick="state.skuSize='${s.label}';render();">${s.label}（剩 ${s.stock}）</button>`).join('')}
+              </div>
+            </div>
+
+            <button class="btn-solid" style="width:100%;height:44px;" onclick="confirmSku()">
+              ${state.skuAction === 'buy' ? '确认并立即结算' : '确认加入购物袋'}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    if (state.modal === 'cs') {
+      return `
+        <div class="modal-mask open" onclick="closeModal(event)">
+          <div class="sheet" onclick="event.stopPropagation()" style="background:#EDEDED;">
+            <div class="sheet-head">
+              <div style="font-size:14px;font-weight:600;">专属门店导购 · 小满（自动带商品卡）</div>
+              <button class="sheet-close" onclick="state.modal=null;render();">×</button>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:14px;">
+              <div style="background:#fff;border-radius:6px;padding:10px;display:flex;gap:10px;align-items:center;">
+                <img src="${p.cover}" style="width:48px;height:62px;object-fit:cover;border-radius:3px;" />
+                <div style="flex:1;">
+                  <div style="font-size:12.5px;font-weight:500;">${p.name}</div>
+                  <div style="font-size:12px;color:var(--accent);margin-top:3px;">¥${p.price} · 金卡 ¥${p.vipPrice}</div>
+                </div>
+                <span style="font-size:10.5px;color:var(--ink-3);">已自动发送</span>
+              </div>
+              ${state.csMessages.map(m => `
+                <div style="align-self:${m.from === 'me' ? 'flex-end' : 'flex-start'};background:${m.from === 'me' ? '#95EC69' : '#fff'};padding:9px 12px;border-radius:6px;font-size:12.5px;max-width:85%;line-height:1.5;">
+                  ${m.text}
+                </div>
+              `).join('')}
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="sku-chip" onclick="askGuide('163cm 52kg 穿 S 还是 M 码？')">问尺码建议</button>
+              <button class="sku-chip" onclick="askGuide('袖口毛领可以拆下来干洗吗？')">问洗涤护理</button>
+              <button class="sku-chip" onclick="askGuide('武汉门店有现货可以试穿吗？')">查附近门店</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    if (state.modal === 'poster') {
+      return `
+        <div class="modal-mask open center" onclick="closeModal(event)">
+          <div onclick="event.stopPropagation()" style="display:flex;flex-direction:column;align-items:center;gap:14px;">
+            <div class="poster-card">
+              <div class="poster-photo"><img src="${p.cover}" alt="" /></div>
+              <div class="poster-meta">
+                <div>
+                  <div style="font-size:10px;letter-spacing:0.14em;color:var(--ink-3);margin-bottom:3px;">MIMO 芈末 · WINTER 2026</div>
+                  <div style="font-size:13px;font-weight:600;margin-bottom:4px;">${p.name}</div>
+                  <div style="font-size:14px;font-weight:600;">¥${p.price.toLocaleString()} <span style="font-size:11px;color:var(--accent);font-weight:500;">VIP ¥${p.vipPrice}</span></div>
+                </div>
+                <div style="width:52px;height:52px;border:1px solid var(--hairline);display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--ink-3);text-align:center;line-height:1.2;flex-shrink:0;">
+                  长按识别<br/>小程序码
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;">
+              <button class="btn-solid" style="padding:0 22px;background:#fff;color:var(--ink);" onclick="state.modal=null;render();showToast('杂志风海报已保存，可直接发朋友圈');">保存到相册发朋友圈</button>
+              <button class="sheet-close" style="width:40px;height:40px;background:rgba(255,255,255,0.2);color:#fff;" onclick="state.modal=null;render();">×</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    if (state.modal === 'paySuccess' && state.lastOrder) {
+      return `
+        <div class="modal-mask open center" onclick="closeModal(event)">
+          <div onclick="event.stopPropagation()" style="width:290px;background:#fff;border-radius:8px;padding:24px 20px;text-align:center;">
+            <div style="width:44px;height:44px;border-radius:50%;background:var(--accent-soft);color:var(--accent);margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:600;">✓</div>
+            <div style="font-size:16px;font-weight:600;margin-bottom:6px;">支付成功</div>
+            <div style="font-size:12.5px;color:var(--ink-2);line-height:1.65;margin-bottom:18px;">
+              实付 ¥${state.lastOrder.paid.toLocaleString()}（购物金抵扣 ¥${state.lastOrder.balanceCut.toLocaleString()}）<br/>
+              已自动到账 <strong>+${state.lastOrder.points} 会员积分</strong>
+            </div>
+            <button class="btn-solid" style="width:100%;" onclick="state.modal=null;navTo('member');">前往会员中心查看订单</button>
+          </div>
+        </div>
+      `;
+    }
+    return '';
+  }
+
+  function render() {
+    const root = document.getElementById('app-root');
+    let html = '<div class="toast" id="toast"></div>';
+    if (state.view === 'wechat') html += renderWechatView();
+    else if (state.view === 'home') html += renderHomeView();
+    else if (state.view === 'pdp') html += renderPdpView();
+    else if (state.view === 'bag') html += renderBagView();
+    else if (state.view === 'checkout') html += renderCheckoutView();
+    else if (state.view === 'member') html += renderMemberView();
+    html += renderModals();
+    root.innerHTML = html;
+    syncStepNav();
+  }
+
+  // 交互动作
+  window.navTo = function(view) {
+    state.view = view;
+    state.modal = null;
+    render();
+  };
+
+  window.openProduct = function(id) {
+    state.activeProductId = id;
+    state.pdpGalleryIdx = 0;
+    state.view = 'pdp';
+    state.modal = null;
+    render();
+  };
+
+  window.setCategory = function(cat) {
+    state.category = cat;
+    render();
+  };
+
+  window.setPdpImg = function(idx) {
+    state.pdpGalleryIdx = idx;
+    render();
+  };
+
+  window.toggleFav = function(e, id) {
+    e.stopPropagation();
+    if (state.favorites.has(id)) {
+      state.favorites.delete(id);
+      showToast('已取消收藏');
+    } else {
+      state.favorites.add(id);
+      showToast('已收藏到心愿单');
+    }
+    render();
+  };
+
+  window.claimWelcomeCoupon = function() {
+    if (state.member.welcomeClaimed) {
+      navTo('member');
+      return;
+    }
+    state.member.welcomeClaimed = true;
+    state.coupons.unshift({
+      id: 'c_welcome',
+      title: '老客升级专享 ¥50 无门槛券',
+      amount: 50,
+      minSpend: 0,
+      used: false
+    });
+    state.selectedCouponId = 'c_welcome';
+    render();
+    showToast('已领取 ¥50 无门槛券，下单自动抵扣');
+  };
+
+  window.openSkuModal = function(action) {
+    const p = getProduct(state.activeProductId);
+    state.skuAction = action;
+    state.skuColor = p.colors[0];
+    state.skuSize = p.sizes[0].label;
+    state.skuQty = 1;
+    state.modal = 'sku';
+    render();
+  };
+
+  window.confirmSku = function() {
+    const p = getProduct(state.activeProductId);
+    const existing = state.bag.find(i => i.productId === p.id && i.color === state.skuColor && i.size === state.skuSize);
+    if (existing) existing.qty += 1;
+    else state.bag.unshift({ productId: p.id, color: state.skuColor, size: state.skuSize, qty: 1 });
+    state.modal = null;
+    if (state.skuAction === 'buy') {
+      state.view = 'checkout';
+      render();
+    } else {
+      render();
+      showToast('已加入购物袋');
+    }
+  };
+
+  window.openCsModal = function() {
+    state.csMessages = [
+      { from: 'guide', text: '姐您好，已收到您正在看的这款商品卡片，不需要截图哈！想了解尺码、面料还是附近门店现货，直接点下方或发消息就行。' }
+    ];
+    state.modal = 'cs';
+    render();
+  };
+
+  window.askGuide = function(q) {
+    state.csMessages.push({ from: 'me', text: q });
+    let reply = '这款版型对微胖姐妹很友好，建议按平时尺码选 M 码，收腰效果特别利落。';
+    if (q.includes('洗涤')) reply = '袖口真狐狸毛领带隐藏暗扣，可整圈拆卸后送专业干洗，非常省心。';
+    if (q.includes('门店')) reply = '武汉天地店、光谷店等全国 40+ 门店目前 S/M 码均有现货，线上直接下单也能顺丰直发到家。';
+    state.csMessages.push({ from: 'guide', text: reply });
+    render();
+  };
+
+  window.openModal = function(type) {
+    state.modal = type;
+    render();
+  };
+
+  window.closeModal = function(e) {
+    if (e.target.classList.contains('modal-mask')) {
+      state.modal = null;
+      render();
+    }
+  };
+
+  window.updateQty = function(idx, delta) {
+    state.bag[idx].qty += delta;
+    if (state.bag[idx].qty <= 0) state.bag.splice(idx, 1);
+    render();
+  };
+
+  window.selectCoupon = function(val) {
+    state.selectedCouponId = val;
+    render();
+  };
+
+  window.toggleUseBalance = function() {
+    state.useBalance = !state.useBalance;
+    render();
+  };
+
+  window.submitOrder = function(finalPay, balanceCut, earnPoints, usedCouponId) {
+    const first = state.bag[0];
+    const p = getProduct(first.productId);
+    state.member.balance = Math.max(0, state.member.balance - balanceCut);
+    state.member.points += earnPoints;
+    state.member.growth += earnPoints;
+    if (usedCouponId) {
+      const c = state.coupons.find(x => x.id === usedCouponId);
+      if (c) c.used = true;
+    }
+    state.orders.unshift({
+      id: 'MM' + Date.now().toString().slice(-8),
+      status: '待发货 · 顺丰即将揽收',
+      itemName: p.name + (state.bag.length > 1 ? ` 等 ${getBagCount()} 件` : ''),
+      sku: `${first.color} / ${first.size}`,
+      img: p.cover,
+      paid: finalPay,
+      time: '刚刚'
+    });
+    state.lastOrder = { paid: finalPay, balanceCut, points: earnPoints };
+    state.bag = [];
+    state.modal = 'paySuccess';
+    render();
+  };
+
+  window.buyWinterPack = function() {
+    if (state.member.winterPackBought) {
+      showToast('本季券包已领取过');
+      return;
+    }
+    state.member.winterPackBought = true;
+    for (let i = 1; i <= 3; i++) {
+      state.coupons.unshift({
+        id: 'pack_' + i,
+        title: `冬季券包 · ¥100 无门槛礼券 (${i}/3)`,
+        amount: 100,
+        minSpend: 0,
+        used: false
+      });
+    }
+    state.selectedCouponId = 'pack_1';
+    render();
+    showToast('购买成功！3 张 ¥100 无门槛券已入账');
+  };
+
+  // 左侧演示导览快捷跳转
+  document.querySelectorAll('.step-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.jump;
+      if (target === 'pdp') openProduct('p1');
+      else navTo(target);
+    });
+  });
+
+  render();
+</script>
+</body>
+</html>
