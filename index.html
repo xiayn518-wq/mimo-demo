@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>mimo 芈末 · 全国 40+ 门店官方私域总店（交互原型）</title>
+<title>mimo 芈末 · 品牌官方总店小程序（交互原型）</title>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
@@ -835,12 +835,12 @@
   /* =========================================================
      页面 4：MIMO CLUB 会员与复购中心（签名质感页）
      ========================================================= */
-  .vip-card-wrap { padding: 14px 16px 10px; background: var(--surface); }
+  .vip-card-wrap { padding: 10px 16px 8px; background: var(--surface); }
   .vip-obsidian {
     background: #1C1917;
     color: #F5F2EC;
     border-radius: var(--radius-md);
-    padding: 18px 18px 16px;
+    padding: 14px 16px 13px;
     border: 1px solid rgba(198, 156, 109, 0.35);
     position: relative;
     overflow: hidden;
@@ -851,23 +851,23 @@
     right: -10px;
     bottom: -18px;
     font-family: var(--font-serif);
-    font-size: 72px;
+    font-size: 64px;
     letter-spacing: 0.1em;
     color: rgba(255,255,255,0.04);
     pointer-events: none;
   }
-  .vip-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px; }
-  .vip-tier { font-family: var(--font-serif); font-size: 19px; letter-spacing: 0.06em; color: #E8D5BD; }
-  .vip-sub { font-size: 11px; color: #A8A29E; margin-top: 3px; }
+  .vip-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+  .vip-tier { font-family: var(--font-serif); font-size: 18px; letter-spacing: 0.06em; color: #E8D5BD; }
+  .vip-sub { font-size: 11px; color: #A8A29E; margin-top: 2px; }
   .vip-discount {
     font-size: 11px; border: 1px solid rgba(232,213,189,0.45); color: #E8D5BD;
-    padding: 3px 8px; border-radius: 3px;
+    padding: 2px 8px; border-radius: 3px;
   }
   .vip-progress-track {
-    height: 3px; background: rgba(255,255,255,0.14); border-radius: 99px; overflow: hidden; margin-bottom: 7px;
+    height: 3px; background: rgba(255,255,255,0.14); border-radius: 99px; overflow: hidden; margin-bottom: 6px;
   }
   .vip-progress-fill { height: 100%; background: #C69C6D; transition: width 0.4s ease; }
-  .vip-progress-label { display: flex; justify-content: space-between; font-size: 11px; color: #A8A29E; }
+  .vip-progress-label { display: flex; justify-content: space-between; font-size: 10.5px; color: #A8A29E; }
 
   .asset-strip {
     display: grid;
@@ -875,29 +875,29 @@
     background: var(--surface);
     border-top: 1px solid var(--hairline);
     border-bottom: 1px solid var(--hairline);
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
   .asset-cell {
-    padding: 14px 8px;
+    padding: 10px 8px;
     text-align: center;
     border-right: 1px solid var(--hairline);
   }
   .asset-cell:last-child { border-right: none; }
-  .asset-val { font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; margin-bottom: 2px; }
-  .asset-lbl { font-size: 11px; color: var(--ink-3); }
+  .asset-val { font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; margin-bottom: 2px; }
+  .asset-lbl { font-size: 10.5px; color: var(--ink-3); }
 
   .pack-box {
     background: var(--surface);
     border-top: 1px solid var(--hairline);
     border-bottom: 1px solid var(--hairline);
-    padding: 14px 16px;
-    margin-bottom: 10px;
+    padding: 10px 16px;
+    margin-bottom: 8px;
   }
   .pack-item {
     border: 1px solid #E5D9CA;
     background: #FCF9F5;
     border-radius: var(--radius-sm);
-    padding: 12px 14px;
+    padding: 10px 12px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -906,22 +906,22 @@
   .coupon-row {
     border: 1px solid var(--hairline);
     border-radius: var(--radius-sm);
-    padding: 11px 12px;
+    padding: 8px 11px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-top: 8px;
+    margin-top: 6px;
   }
   .order-card {
     border: 1px solid var(--hairline);
     border-radius: var(--radius-sm);
-    padding: 11px 12px;
-    margin-top: 8px;
+    padding: 9px 11px;
+    margin-top: 6px;
     display: flex;
     gap: 10px;
     align-items: center;
   }
-  .order-card img { width: 46px; height: 60px; object-fit: cover; border-radius: 3px; }
+  .order-card img { width: 42px; height: 54px; object-fit: cover; border-radius: 3px; }
 
   /* =========================================================
      弹层 / 底部抽屉（SKU / 问导购 / 朋友圈海报 / 支付成功）
@@ -1050,7 +1050,7 @@
         <div class="p-brand-sub">方向 B 深化版（去 AI 味现代买手空间）</div>
       </div>
     </div>
-    <h1 class="p-heading">保留微信发卡温度，<br/>跑通 40+ 门店自助成交与复购</h1>
+    <h1 class="p-heading">保留微信发卡温度，<br/>跑通品牌总店自助成交与复购</h1>
     <p class="p-lead">右侧为全状态联动的可交互原型，全部使用真实商品图生成的都市街拍大片与门店实拍细节。你可以直接点击右侧手机操作，或点下方节点快速跳转演示：</p>
 
     <div class="step-nav" id="step-nav">
@@ -1253,7 +1253,7 @@
     orders: [
       {
         id: 'MM2026112801',
-        status: '已完成 · 武汉天地店同步积分',
+        status: '已完成 · 品牌总店直发',
         itemName: '复古水洗牛仔外套配橄榄工装裤',
         sku: '橄榄卡其套装 / S',
         img: 'img/look_02_cargo_denim.jpg',
@@ -1357,14 +1357,14 @@
     return `
       ${renderStatusBar(true)}
       <div class="wx-header">
-        <span>‹ 武汉天地店导购 · 小满</span>
+        <span>‹ MIMO 品牌总店导购 · 小满</span>
         <span style="letter-spacing:2px;">···</span>
       </div>
       <div class="wx-body">
         <div class="wx-time">今天 14:20</div>
         <div class="wx-msg">
           <div class="wx-ava"><img src="img/mimo_logo.png" alt="mimo" /></div>
-          <div class="wx-text">姐，你上次试穿喜欢的黑色毛袖收腰羽绒服今天刚补齐尺码。咱们全国 40+ 门店线上总店升级了，直接点下面卡片就能看实拍、选码下单，会员 9 折和购物金都能直接用。</div>
+          <div class="wx-text">姐，你上次试穿喜欢的黑色毛袖收腰羽绒服今天刚补齐尺码。咱们 MIMO 品牌官方总店小程序上线了，直接点下面卡片就能看实拍、选码下单，金卡 9 折和购物金都能直接用。</div>
         </div>
         <div class="wx-msg">
           <div class="wx-ava"><img src="img/mimo_logo.png" alt="mimo" /></div>
@@ -1462,7 +1462,7 @@
         <div class="product-section">
           <div class="section-head">
             <h2>当季精选</h2>
-            <span>全国 40+ 买手门店同款现货</span>
+            <span>品牌总店当季现货直发</span>
           </div>
           <div class="product-grid">
             ${filtered.map(p => {
@@ -1488,7 +1488,7 @@
 
         <div class="brand-footer">
           <p style="color:var(--ink);font-weight:500;letter-spacing:0.08em;margin-bottom:4px;">MIMO 芈末 · SIMPLICITY X COMFORT</p>
-          <p>在这个喧嚣的时代，我们追求简约，回归本真。<br/>全国 40+ 线下买手门店会员与积分互通</p>
+          <p>在这个喧嚣的时代，我们追求简约，回归本真。<br/>MIMO 芈末品牌官方总店 · 顺丰包邮直发</p>
         </div>
       </div>
 
@@ -1537,7 +1537,7 @@
               <span class="pdp-price-main">¥${p.price.toLocaleString()}</span>
               <span class="pdp-price-vip">${state.member.tier} ¥${p.vipPrice.toLocaleString()}</span>
             </div>
-            <span class="pdp-store-tag">顺丰包邮 · 40+ 门店同款</span>
+            <span class="pdp-store-tag">顺丰包邮 · 总店直发</span>
           </div>
           <h1 class="pdp-title">${p.name}</h1>
           <p class="pdp-subtitle">${p.subtitle}</p>
@@ -1564,7 +1564,7 @@
         <div class="pdp-block" style="margin-bottom:18px;">
           <div class="pdp-block-title">服务保障</div>
           <div style="font-size:12px;color:var(--ink-2);line-height:1.7;">
-            支持 7 天无理由退换 · 顺丰包邮 · 订单自动同步全国 40+ 门店会员成长值与积分。
+            支持 7 天无理由退换 · 顺丰包邮 · 订单自动同步品牌总店会员成长值与积分。
           </div>
         </div>
       </div>
@@ -1761,7 +1761,7 @@
             <div class="vip-top">
               <div>
                 <div class="vip-tier">${state.member.tier}</div>
-                <div class="vip-sub">全国 40+ 线下买手门店权益与积分互通</div>
+                <div class="vip-sub">MIMO 品牌总店专享会员折扣与积分权益</div>
               </div>
               <span class="vip-discount">全店 9 折</span>
             </div>
@@ -1779,7 +1779,7 @@
         <div class="asset-strip">
           <div class="asset-cell">
             <div class="asset-val">¥${state.member.balance.toLocaleString()}</div>
-            <div class="asset-lbl">门店互通购物金</div>
+            <div class="asset-lbl">总店购物金</div>
           </div>
           <div class="asset-cell">
             <div class="asset-val">${unusedCoupons.length}</div>
@@ -1920,7 +1920,7 @@
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button class="sku-chip" onclick="askGuide('163cm 52kg 穿 S 还是 M 码？')">问尺码建议</button>
               <button class="sku-chip" onclick="askGuide('袖口毛领可以拆下来干洗吗？')">问洗涤护理</button>
-              <button class="sku-chip" onclick="askGuide('武汉门店有现货可以试穿吗？')">查附近门店</button>
+              <button class="sku-chip" onclick="askGuide('总店今天拍下什么时候能发货？')">问发货时效</button>
             </div>
           </div>
         </div>
@@ -2077,7 +2077,7 @@
     state.csMessages.push({ from: 'me', text: q });
     let reply = '这款版型对微胖姐妹很友好，建议按平时尺码选 M 码，收腰效果特别利落。';
     if (q.includes('洗涤')) reply = '袖口真狐狸毛领带隐藏暗扣，可整圈拆卸后送专业干洗，非常省心。';
-    if (q.includes('门店')) reply = '武汉天地店、光谷店等全国 40+ 门店目前 S/M 码均有现货，线上直接下单也能顺丰直发到家。';
+    if (q.includes('发货')) reply = '总店现货每天 17:00 前下单当天顺丰直发，全国绝大多数城市次日或隔日就能签收。';
     state.csMessages.push({ from: 'guide', text: reply });
     render();
   };
